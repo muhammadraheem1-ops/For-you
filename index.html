@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            height: 100vh; margin: 0; font-family: 'Segoe UI', sans-serif;
+            background-color: #fff0f3; text-align: center; overflow: hidden;
+        }
+        h1 { color: #ff4d6d; padding: 20px; font-size: 1.8rem; height: 100px; }
+        .container { position: relative; width: 100%; height: 300px; }
+        button {
+            padding: 15px 35px; font-size: 18px; font-weight: bold;
+            cursor: pointer; border: none; border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: 0.1s;
+        }
+        #yesBtn { background-color: #ff4d6d; color: white; position: absolute; left: 50%; transform: translateX(-120%); bottom: 50%; }
+        #noBtn { background-color: #adb5bd; color: white; position: absolute; left: 50%; transform: translateX(20%); bottom: 50%; }
+    </style>
+</head>
+<body>
+
+    <h1 id="message">I am so sorry... <br> Can you forgive me? 🥺</h1>
+
+    <div class="container">
+        <button id="yesBtn" onclick="celebrate()">Yes</button>
+        <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+    </div>
+
+    <script>
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            noBtn.style.transform = 'none'; // Remove centering after first move
+        }
+
+        function celebrate() {
+            const message = document.getElementById('message');
+            message.innerHTML = "You're the best! <br> Sending me a message... ❤️";
+            
+            // Trigger Fireworks
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                confetti({
+                    particleCount: 50, startVelocity: 30, spread: 360,
+                    origin: { x: Math.random(), y: Math.random() - 0.2 }
+                });
+            }, 250);
+
+            // WhatsApp Redirect
+            setTimeout(() => {
+                const phoneNumber = "447407707411"; 
+                const text = encodeURIComponent("I forgive you! The fireworks were cute. ❤️");
+                window.location.href = `https://wa.me/${phoneNumber}?text=${text}`;
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
